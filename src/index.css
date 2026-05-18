@@ -1,0 +1,341 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700&family=Dancing+Script:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-amber-primary: #C17A2B;
+  --color-green-dark: #2D5A27;
+  --color-cream: #FDF8F0;
+  --color-golden: #F5A623;
+  --color-brown-dark: #2C2C2C;
+  --color-amber-light: #FEF3E2;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-script: 'Dancing Script', cursive;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: #FDF8F0;
+  color: #2C2C2C;
+  overflow-x: hidden;
+}
+
+/* Scrollbar styles */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #FFF8F0;
+}
+::-webkit-scrollbar-thumb {
+  background: #D4770A;
+  border-radius: 10px;
+}
+
+/* Hide scrollbar for horizontal scroll containers */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Font utilities */
+.font-serif { font-family: 'Playfair Display', Georgia, serif; }
+.font-sans { font-family: 'Inter', system-ui, sans-serif; }
+.font-script { font-family: 'Dancing Script', cursive; }
+
+/* Custom animations */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes slideOutRight {
+  from { transform: translateX(0); }
+  to { transform: translateX(100%); }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.7s ease forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease forwards;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.4s ease-in-out forwards;
+}
+
+.animate-slide-out-right {
+  animation: slideOutRight 0.4s ease-in-out forwards;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.3s ease forwards;
+}
+
+/* Staggered fade-in for children */
+.stagger-children > *:nth-child(1) { animation-delay: 0.1s; }
+.stagger-children > *:nth-child(2) { animation-delay: 0.2s; }
+.stagger-children > *:nth-child(3) { animation-delay: 0.3s; }
+.stagger-children > *:nth-child(4) { animation-delay: 0.4s; }
+
+/* Hover lift effect */
+.hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(212, 119, 10, 0.2);
+}
+
+/* WhatsApp button */
+.whatsapp-btn {
+  background: #25D366;
+  animation: pulse-soft 2s ease-in-out infinite;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.whatsapp-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 25px rgba(37, 211, 102, 0.5);
+  animation: none;
+}
+
+/* Product image placeholder */
+.img-placeholder {
+  background: linear-gradient(135deg, #D4770A20, #F5A62330);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  color: #D4770A;
+}
+
+/* Modal backdrop */
+.modal-backdrop {
+  animation: fadeIn 0.2s ease forwards;
+}
+
+/* Star rating */
+.star { color: #F5A623; }
+.star-empty { color: #D1D5DB; }
+
+/* Progress bar */
+.progress-bar {
+  transition: width 0.5s ease;
+}
+
+/* Navigation link hover */
+.nav-link {
+  position: relative;
+  transition: color 0.2s ease;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #D4770A;
+  transition: width 0.3s ease;
+}
+.nav-link:hover::after { width: 100%; }
+.nav-link:hover { color: #D4770A; }
+
+/* Category card gradient */
+.pickle-gradient {
+  background: linear-gradient(135deg, #D4770A, #F5A623);
+}
+.powder-gradient {
+  background: linear-gradient(135deg, #2D5A27, #4CAF50);
+}
+
+/* Toast custom styles */
+.custom-toast {
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+}
+
+/* Page transitions */
+.page-enter {
+  animation: fadeInUp 0.4s ease forwards;
+}
+
+/* Hero section overlay */
+.hero-overlay {
+  background: linear-gradient(135deg, rgba(45, 26, 0, 0.7) 0%, rgba(212, 119, 10, 0.4) 100%);
+}
+
+/* Card glass effect */
+.glass-card {
+  background: rgba(255, 248, 240, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(212, 119, 10, 0.15);
+}
+
+/* Sticky nav scroll effect */
+.nav-scrolled {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: rgba(255, 248, 240, 0.92) !important;
+  box-shadow: 0 2px 20px rgba(45, 26, 0, 0.12) !important;
+}
+
+/* ============ GLOBAL THEME UPDATES - CENTERED LAYOUT ============ */
+:root {
+  --site-max-width: 1280px;
+  --bg: #FDF8F0;
+  --muted: #6b7280;
+  --accent: #C17A2B; /* primary brand color */
+  --accent-2: #F59E0B;
+  --card-bg: #ffffff;
+  --glass: rgba(255,255,255,0.6);
+}
+
+/* ============================================================
+   CENTER-PAGE: wraps <main> content in Layout.jsx.
+   Only centers the column — does NOT force text-align on children
+   so form labels, paragraphs, and list items stay left-aligned
+   unless explicitly centered by the component.
+   ============================================================ */
+.center-page {
+  display: block;
+  width: 100%;
+}
+
+/* ============================================================
+   PAGE-CONTAINER: used by individual pages to constrain width
+   and horizontally center all page content with equal gutters.
+   Usage: <div className="page-container"> ... </div>
+   ============================================================ */
+.page-container {
+  width: 100%;
+  max-width: var(--site-max-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+/* Standard card */
+.card-centered {
+  background: var(--card-bg);
+  border-radius: 18px;
+  padding: 1.25rem;
+  box-shadow: 0 8px 30px rgba(16,24,40,0.06);
+  border: 1px solid rgba(16,24,40,0.04);
+}
+
+/* Buttons */
+.btn-primary {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color: white;
+  padding: 0.75rem 1.25rem;
+  border-radius: 9999px;
+  font-weight: 600;
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--accent);
+  border: 2px solid var(--accent);
+  padding: 0.6rem 1rem;
+  border-radius: 9999px;
+}
+
+/* Center images in cards */
+.card-centered img, .card-centered .product-image {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Forms - keep inputs full width */
+.input-centered {
+  width: 100%;
+  max-width: 560px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.input-centered input, .input-centered textarea, .input-centered select {
+  width: 100%;
+}
+
+/* Navbar and footer inner containers: centered with space-between */
+#main-navbar .max-w-7xl,
+#main-navbar .max-w-6xl,
+footer .max-w-7xl,
+footer .max-w-6xl {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Responsive tweaks */
+@media (max-width: 1024px) {
+  :root { --site-max-width: 100%; }
+}
+
+@media (max-width: 768px) {
+  .page-container { padding-left: 1rem; padding-right: 1rem; }
+}
+
+@media (max-width: 420px) {
+  .page-container { padding-left: 0.75rem; padding-right: 0.75rem; }
+}
+
